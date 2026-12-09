@@ -81,3 +81,20 @@ class TransactionTag(Base):
     def __init__(self, tag_id, transaction_id):
         self.tag_id = tag_id
         self.transaction_id = transaction_id
+
+class Limit(Base):
+    __tablename__ = "limits"
+
+    id = Column("id", Integer, autoincrement=True, primary_key=True)
+    start = Column("start", Date, nullable = False)
+    finish = Column("finish", Date, nullable=False)
+    value = Column("value", Float, nullable=False)
+    alert = Column("float", Float, nullable=False)
+    user = Column("user", ForeignKey("users.id"))
+
+    def __init__(self, start, finish, value, alert, user):
+        self.start = start
+        self.finish = finish
+        self.value = value
+        self.alert = alert
+        self.user = user

@@ -5,7 +5,7 @@ alembic/
 alembic.ini
 __pycache__/
 .python-version
-src/
+src/flowingcents
 pyproject.toml
 uv.lock
 .env
